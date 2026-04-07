@@ -46,7 +46,12 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // ─── Health check ─────────────────────────────────────────
 app.get('/', (req, res) => {
-    res.json({ message: '🎓 Smart Campus API is running!' });
+    res.json({
+        message: '🎓 Smart Campus API is running!',
+        mongo: process.env.MONGO_URI ? '✅ MONGO_URI set' : '❌ MONGO_URI MISSING',
+        jwt: process.env.JWT_SECRET ? '✅ JWT_SECRET set' : '❌ JWT_SECRET MISSING',
+        env: process.env.NODE_ENV || 'not set',
+    });
 });
 
 // ─── Routes ───────────────────────────────────────────────
