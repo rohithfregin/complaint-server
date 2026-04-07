@@ -15,11 +15,19 @@ const app = express();
 // ─── Middleware ───────────────────────────────────────────
 // Enable CORS for the React frontend (port 5173 for Vite)
 app.use(cors({
-    origin: process.env.NODE_ENV === 'production'
-        ? [process.env.CLIENT_URL, 'https://your-app.vercel.app']
-        : ['http://localhost:5173', 'http://localhost:3000'],
+    origin: [
+        'http://localhost:5173',
+        'http://localhost:3000',
+        'https://complaint-client.vercel.app',
+        process.env.CLIENT_URL,
+    ].filter(Boolean),
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
 }));
+
+// Handle preflight requests for all routes
+app.options('*', cors());
 
 // Parse incoming JSON requests
 app.use(express.json());
