@@ -1,14 +1,11 @@
 const mongoose = require('mongoose');
 
-// Connect to MongoDB using the URI from .env
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
+    const uri = process.env.MONGO_URI;
+    if (!uri) throw new Error('MONGO_URI environment variable is not set');
+
+    const conn = await mongoose.connect(uri);
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`❌ MongoDB Connection Error: ${error.message}`);
-    process.exit(1);
-  }
 };
 
 module.exports = connectDB;
